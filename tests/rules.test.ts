@@ -34,6 +34,12 @@ test('parses regex and length rules', () => {
   assert.equal(rules[1].severity, 'medium');
 });
 
+test('skips comments and blank lines, fills default message', () => {
+  const rules = parseRules('; note\n\n[x]\ntype = regex\npattern = secret\n');
+  assert.equal(rules.length, 1);
+  assert.equal(rules[0].message, "guardrail 'x' triggered");
+});
+
 test('rejects unknown rule types', () => {
   assert.throws(() => parseRules('[x]\ntype = fuzzy\n'), RuleParseError);
 });
